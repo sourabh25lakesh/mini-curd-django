@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Note</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fee2e2, #f8fafc);
+            font-family: Arial, sans-serif;
+        }
+
+        .delete-card {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+            animation: fadeUp 0.6s ease;
+            transition: 0.3s ease;
+        }
+
+        .delete-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 55px rgba(0,0,0,0.18);
+        }
+
+        .icon-box {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: auto;
+            transition: 0.3s ease;
+        }
+
+        .icon-box:hover {
+            transform: rotate(-8deg) scale(1.08);
+        }
+
+        .title {
+            font-weight: 800;
+            color: #1e293b;
+            transition: 0.3s ease;
+        }
+
+        .title:hover {
+            color: #dc2626;
+            letter-spacing: 1px;
+        }
+
+        .note-box {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-delete {
+            background: #dc2626;
+            color: white;
+            border-radius: 30px;
+            padding: 10px 26px;
+            transition: 0.3s ease;
+        }
+
+        .btn-delete:hover {
+            background: #991b1b;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .btn-cancel {
+            border-radius: 30px;
+            padding: 10px 26px;
+            transition: 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-md-7 col-lg-5">
+
+            <div class="card delete-card p-4 text-center">
+
+                <div class="icon-box mb-3">
+                    <i class="bi bi-trash3-fill"></i>
+                </div>
+
+                <h2 class="title mb-2">Move Note to History?</h2>
+
+                <p class="text-muted mb-4">
+                    This note will not be permanently deleted. You can restore it later from History.
+                </p>
+
+                <div class="note-box text-start mb-4">
+                    <h5 class="fw-bold mb-2">{{ note.name }}</h5>
+                    <p class="text-muted mb-2">{{ note.email }}</p>
+                    <p class="mb-0">{{ note.note }}</p>
+                </div>
+
+                <form method="POST" class="d-flex justify-content-center gap-3">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-delete">
+                        <i class="bi bi-trash"></i> Yes, Move
+                    </button>
+
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-cancel">
+                        Cancel
+                    </a>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
